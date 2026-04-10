@@ -41,13 +41,46 @@ VITE_SOCKET_URL=https://your-api-domain.com
 
 ## Database Setup
 
-### 1. Create Production Database
+### Option 1: Neon (Recommended - Serverless PostgreSQL)
 
-```sql
-CREATE DATABASE collabx_prod;
-CREATE USER collabx_user WITH PASSWORD 'secure_password';
-GRANT ALL PRIVILEGES ON DATABASE collabx_prod TO collabx_user;
+**Why Neon?**
+
+- ✅ **Free tier**: 512MB storage, no credit card required
+- ✅ **Serverless**: Auto-scaling, no server management
+- ✅ **PostgreSQL compatible**: Works with Prisma perfectly
+- ✅ **Global**: Low-latency connections worldwide
+
+**Setup Steps:**
+
+1. Go to [neon.tech](https://neon.tech) and create account
+2. Create new project: `collabx-prod`
+3. Go to **Dashboard** → **Connection Details**
+4. Copy the **Connection string** (includes SSL by default)
+5. Use this as your `DATABASE_URL`
+
+**Example Connection String:**
+
 ```
+postgresql://username:password@ep-cool-darkness-123456.us-east-1.aws.neon.tech/neondb?sslmode=require
+```
+
+### Option 2: Supabase
+
+**Setup Steps:**
+
+1. Go to [supabase.com](https://supabase.com) and create account
+2. Create new project: `collabx-prod`
+3. Go to **Settings** → **Database** → **Connection string**
+4. Copy the **URI** with SSL enabled
+
+### Option 3: PlanetScale (MySQL)
+
+**Setup Steps:**
+
+1. Go to [planetscale.com](https://planetscale.com) and create account
+2. Create new database: `collabx-prod`
+3. Get connection string from dashboard
+4. Note: Requires Prisma MySQL configuration
 
 ### 2. Run Migrations
 

@@ -44,9 +44,19 @@ VITE_SOCKET_URL=https://your-api-domain.com
 
 ### 1. Database Setup
 
-- [ ] Create PostgreSQL database instance
+**Recommended: Neon PostgreSQL (Free & Serverless)**
+
+- [ ] Go to [neon.tech](https://neon.tech) and create account
+- [ ] Create new project: `collabx-prod`
+- [ ] Copy connection string from Dashboard
+- [ ] Update `DATABASE_URL` in backend environment variables
 - [ ] Run database migrations: `npx prisma migrate deploy`
-- [ ] Run database seed (if needed): `npx prisma db seed`
+
+**Alternative Options:**
+
+- [ ] Supabase (PostgreSQL with built-in features)
+- [ ] PlanetScale (MySQL-compatible)
+- [ ] Railway PostgreSQL (if using Railway hosting)
 
 ### 2. Redis Setup (Optional but Recommended)
 
